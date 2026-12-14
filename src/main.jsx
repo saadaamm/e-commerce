@@ -7,27 +7,36 @@ import Home from './pages/Home'
 import AboutUs from './components/AboutUs'
 import { Provider } from 'react-redux';
 import store from './redux/reduce/store/store.js'
-import Cart from './Pages/cart.jsx';
+import Cart from './Pages/Cart.jsx';
 import { PersistGate } from "redux-persist/integration/react";
 import { persistor } from "./redux/reduce/store/store";
 
 
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      element: <App />,
+      children: [
+        {
+          path: '/',
+          element: <Home />
+        },
+        {
+          path: '/AboutUs',
+          element: <AboutUs />
+        },
+        {
+          path: '/cart',
+          element: <Cart />
+        }
+      ]
+    }
+  ],
   {
-    path: '/', element: <App />,
-    children: [
-      {
-        path: '/',element:  <Home/> 
-      },
-      {
-        path: '/AboutUs',element: <AboutUs/> 
-      },
-      {
-        path: '/cart',element: <Cart/> 
-      }
-    ]
+    basename: '/e-commerce'
   }
-])
+)
 
 // const persist = persistor(store)  
 
